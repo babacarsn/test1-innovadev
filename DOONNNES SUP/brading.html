@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InnovaDEV - Branding</title>
+
+<!-- AOS CSS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="icon" type="image/x-icon" href="logoInnovaDEV.jpeg">
+<link rel="stylesheet" href="css_InnovaDEV/brading.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <svg width="200" height="45" viewBox="0 0 400 100">
+            <circle cx="40" cy="50" r="25" fill="url(#grad1)"/>
+            <line x1="70" y1="50" x2="120" y2="50" stroke="url(#grad1)" stroke-width="10" stroke-linecap="round"/>
+            <text x="130" y="60" font-size="36" font-weight="700" fill="url(#grad1)">InnovaDEV</text>
+            <defs>
+                <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#00C6FF"/>
+                    <stop offset="100%" stop-color="#0072FF"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <nav>
+        <ul id="navLinks">
+            <li><a href="index.html#hero">Accueil</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#team">Équipe</a></li>
+            <li><a href="index.html#portfolio">Portfolio</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+    <button class="toggle" id="modeToggle" onclick="toggleMode()">☾</button>
+</header>
+
+<section class="container">
+    <h1 data-aos="fade-down">Projets de Branding</h1>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Rechercher un projet de branding...">
+    </div>
+
+    <div class="projects" id="projectContainer">
+
+        <!-- PROJECTS BRANDING -->
+        <div class="project-card" data-name="logo entreprise startup">
+            <img src="branding1.jpg">
+            <div class="content">
+                <h3>Logo Alpha</h3>
+                <p>Création d’un logo moderne et minimaliste pour startup technologique.</p>
+                <a class="btn-visit">Voir le projet</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-name="charte graphique marque">
+            <img src="branding2.jpg">
+            <div class="content">
+                <h3>Charte Beta</h3>
+                <p>Développement complet d’une identité visuelle incluant couleurs et typographies.</p>
+                <a class="btn-visit">Voir le projet</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-name="branding packaging">
+            <img src="branding3.jpg">
+            <div class="content">
+                <h3>Packaging Gamma</h3>
+                <p>Design d’emballage attractif et cohérent avec l’image de marque.</p>
+                <a class="btn-visit">Voir le projet</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-name="logo restaurant design">
+            <img src="branding4.jpg">
+            <div class="content">
+                <h3>Logo Delta</h3>
+                <p>Logo personnalisé pour restaurant, alliant élégance et modernité.</p>
+                <a class="btn-visit">Voir le projet</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-name="identité visuelle boutique">
+            <img src="branding5.jpg">
+            <div class="content">
+                <h3>Branding Epsilon</h3>
+                <p>Création d’une identité visuelle complète pour une boutique en ligne.</p>
+                <a class="btn-visit">Voir le projet</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-name="branding evenement evenementiel">
+            <img src="branding6.jpg">
+            <div class="content">
+                <h3>Branding Zeta</h3>
+                <p>Design d’identité visuelle pour événementiel, cohérence sur tous les supports.</p>
+                <a class="btn-visit">Voir le projet</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer style="background: linear-gradient(135deg, #434651, #11182F); color: #fff; padding: 60px 20px; font-family: 'Poppins', sans-serif;">
+  <div style="max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px;">
+    
+    <!-- À propos -->
+    <div style="flex:1; min-width:200px;">
+      <h3 style="color:var(--primary); margin-bottom:15px;">InnovaDEV</h3>
+      <p>Création de branding et identités visuelles professionnelles pour vos entreprises et projets.</p>
+    </div>
+
+    <!-- Liens utiles -->
+    <div style="flex:1; min-width:150px;">
+      <h4 style="color:var(--primary); margin-bottom:15px;">Liens utiles</h4>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="#hero" style="color:#ccc;">Accueil</a></li>
+        <li><a href="#services" style="color:#ccc;">Services</a></li>
+        <li><a href="#team" style="color:#ccc;">Équipe</a></li>
+        <li><a href="#portfolio" style="color:#ccc;">Portfolio</a></li>
+        <li><a href="#contact" style="color:#ccc;">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div style="flex:1; min-width:200px;">
+      <h4 style="color:var(--primary); margin-bottom:15px;">Contact</h4>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:contact@innovadev.com" style="color:#ccc;">contact@innovadev.com</a></p>
+      <p><i class="fas fa-phone"></i> <a href="tel:+221771234567" style="color:#ccc;">+221 77 123 45 67</a></p>
+      <div style="margin-top:10px; display:flex; gap:10px;">
+        <a href="#" style="color:#0A66C2; font-size:1.2rem;"><i class="fab fa-linkedin"></i></a>
+        <a href="#" style="color:#fff; font-size:1.2rem;"><i class="fab fa-github"></i></a>
+        <a href="#" style="color:#E1306C; font-size:1.2rem;"><i class="fab fa-instagram"></i></a>
+        <a href="#" style="color:#1877F2; font-size:1.2rem;"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:40px; font-size:0.9rem; color:#999;">
+    © 2025 InnovaDEV — Tous droits réservés.
+  </div>
+</footer>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="InnovaDEV_JS/brading.js"></script>
+
+</body>
+</html>

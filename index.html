@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InnovaDEV - Web & Mobile</title>
+
+<!-- AOS CSS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="icon" type="image/x-icon" href="logoSEC.png">
+<link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<header>
+   <div class="logo">
+        <!-- Logo dynamique -->
+        <img id="navLogo" src="logo_dark.png" alt="Logo">
+    </div> 
+
+    <nav>
+        <ul id="navLinks">
+            <li><a href="#hero">Accueil</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#team">Équipe</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+    <button class="toggle" id="modeToggle" onclick="toggleMode()">☾</button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero" data-aos="fade-up">
+    <h1>La technologie au service <br><span>de vos projets</span></h1>
+    <p>Solutions Web & Mobile développées par une équipe passionnée.</p>
+    <a href="#services" class="btn">Nos Services</a>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <h2 data-aos="fade-right">Nos Services</h2>
+    <div class="service-box">
+        <div class="service" data-aos="fade-up"><h3>Développement Web</h3><p>Sites modernes, sécurisés et responsive.</p></div>
+        <div class="service" data-aos="fade-up" data-aos-delay="150"><h3>Développement Mobile</h3><p>Apps Android & iOS performantes.</p></div>
+        <div class="service" data-aos="fade-up" data-aos-delay="300"><h3>UI & UX Design</h3><p>Interfaces fluides et attractives.</p></div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+    <h2 data-aos="fade-left">Notre Équipe</h2>
+    <div class="members">
+        <a href="../PORTFOLIO/acceuil.html" target="_blank" class="card" data-aos="zoom-in">
+            <img src="bababcar2.jpeg">
+            <h3>Babacar Samb <br>PDG(InnovaDEV)</h3>
+
+            <p>Full Stack Developer</p>
+            <span class="portfolio-guide">Voir le portfolio →</span>
+        </a>
+        <a href="https://portfolio-mouhamed.com" target="_blank" class="card" data-aos="zoom-in" data-aos-delay="150">
+            <img src="mouha.jpeg">
+            <h3>Mouhamed Sene</h3>
+            <p>Mobile Developer</p>
+            <span class="portfolio-guide">Voir le portfolio →</span>
+        </a>
+        <a href="https://portfolio-baye.com" target="_blank" class="card" data-aos="zoom-in" data-aos-delay="300">
+            <img src="kobar.jpeg">
+            <h3>Baye Dame Kobar</h3>
+            <p>Backend Developer</p>
+            <span class="portfolio-guide">Voir le portfolio →</span>
+        </a>
+        <a href="https://portfolio-ibrahima.com" target="_blank" class="card" data-aos="zoom-in" data-aos-delay="300">
+            <img src="thiam.jpeg">
+            <h3>Ibrahima Thiam</h3>
+            <p>IT Réseau / Cybersécurité</p>
+            <span class="portfolio-guide">Voir le portfolio →</span>
+        </a>
+        <a href="https://portfolio-ibrahima.com" target="_blank" class="card" data-aos="zoom-in" data-aos-delay="300">
+            <img src="omar.jpeg">
+            <h3>Oumar SAMB</h3>
+            <p>DESIGNER/GRAFIST</p>
+            <span class="portfolio-guide">Voir le portfolio →</span>
+        </a>
+        <a href="https://portfolio-ibrahima.com" target="_blank" class="card" data-aos="zoom-in" data-aos-delay="300">
+            <img src="NDM.jpeg">
+            <h3>Ndeye Marieme NDIAYE</h3>
+            <p>Analyste de donnees</p>
+            <span class="portfolio-guide">Voir le portfolio →</span>
+        </a>
+    </div>
+</section>
+
+
+<section class="portfolio" id="portfolio">
+    <h2 data-aos="fade-right">Portfolio</h2>
+    <div class="filters" data-aos="fade-up">
+        <button onclick="filterProjects('all')">Tous</button>
+        <button onclick="filterProjects('web')">Web</button>
+        <button onclick="filterProjects('mobile')">Mobile</button>
+        <button onclick="filterProjects('design')">Design</button>
+    </div>
+    <div class="grid">
+        <a href="siteEntreprise.html">
+        <div class="grid-item web" data-aos="flip-left">Site Entreprise →</div>
+        </a>
+        <a href="appmobile.html "> 
+        <div class="grid-item mobile" data-aos="flip-left" data-aos-delay="100">App Mobile →</div>    
+        </a>
+        <a href="UIDESIGN.html">
+             <div class="grid-item design" data-aos="flip-left" data-aos-delay="200">UI Design →</div>
+        </a>
+       <a href="e_commerce.html">
+             <div class="grid-item web" data-aos="flip-left" data-aos-delay="300">E-commerce →</div>
+       </a>
+       <a href="app_reservation.html">
+        <div class="grid-item mobile" data-aos="flip-left" data-aos-delay="400">App Réservation →</div>
+       </a>
+        <a href="brading.html"> 
+               <div class="grid-item design" data-aos="flip-left" data-aos-delay="500">Branding →</div>
+        </a>
+     
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 data-aos="fade-right">Contactez-nous</h2>
+    <div class="contact-info" data-aos="fade-up">
+        <div><i class="fas fa-envelope"></i><a href="mailto:contact@innovadev.com">contact@innovadev.com</a></div>
+        <div><i class="fas fa-phone"></i><a href="tel:+221771234567">+221 77 123 45 67</a></div>
+        <div><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/innovadev" target="_blank">linkedin.com/in/innovadev</a></div>
+        <div><i class="fab fa-github"></i><a href="https://github.com/babacarsn" target="_blank">github.com/innovadev</a></div>
+        <div><i class="fab fa-instagram"></i><a href="https://www.instagram.com/innovadev" target="_blank">@innovadev</a></div>
+        <div><i class="fab fa-x-twitter"></i><a href="https://x.com/innovadev" target="_blank">@innovadev</a></div>
+        <div><i class="fab fa-facebook"></i><a href="https://www.facebook.com/innovadev" target="_blank">facebook.com/innovadev</a></div>
+    </div>
+</section>
+<footer style="background: linear-gradient(135deg, #434651, #11182F); color: #fff; padding: 60px 20px; font-family: 'Poppins', sans-serif;">
+  <div style="max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px;">
+    
+    <!-- À propos -->
+    <div style="flex:1; min-width:200px;">
+      <h3 style="color:var(--primary); margin-bottom:15px;">InnovaDEV</h3>
+      <p>Solutions Web & Mobile sur mesure. Créons ensemble votre projet digital avec passion et expertise.</p>
+    </div>
+
+    <!-- Liens utiles -->
+    <div style="flex:1; min-width:150px;">
+      <h4 style="color:var(--primary); margin-bottom:15px;">Liens utiles</h4>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="#hero" style="color:#ccc; text-decoration:none; transition:0.3s;">Accueil</a></li>
+        <li><a href="#services" style="color:#ccc; text-decoration:none; transition:0.3s;">Services</a></li>
+        <li><a href="#team" style="color:#ccc; text-decoration:none; transition:0.3s;">Équipe</a></li>
+        <li><a href="#portfolio" style="color:#ccc; text-decoration:none; transition:0.3s;">Portfolio</a></li>
+        <li><a href="#contact" style="color:#ccc; text-decoration:none; transition:0.3s;">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div style="flex:1; min-width:200px;">
+      <h4 style="color:var(--primary); margin-bottom:15px;">Contact</h4>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:contact@innovadev.com" style="color:#ccc; text-decoration:none;">contact@innovadev.com</a></p>
+      <p><i class="fas fa-phone"></i> <a href="tel:+221771234567" style="color:#ccc; text-decoration:none;">+221 77 123 45 67</a></p>
+      <div style="margin-top:10px; display:flex; gap:10px;">
+        <a href="https://www.linkedin.com/in/innovadev" target="_blank" style="color:#0A66C2; font-size:1.2rem;"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/babacarsn" target="_blank" style="color:#fff; font-size:1.2rem;"><i class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/innovadev" target="_blank" style="color:#E1306C; font-size:1.2rem;"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/innovadev" target="_blank" style="color:#1877F2; font-size:1.2rem;"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:40px; font-size:0.9rem; color:#999;">
+    © 2025 InnovaDEV — Tous droits réservés.
+  </div>
+</footer>
+
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+
+
+<!-- page html a modifer -->
+<div class="logo">
+        <!-- Logo dynamique -->
+        <img id="navLogo" src="logo_dark.png" alt="Logo">
+    </div>
+
+
+<style>/* HEADER */
+header { 
+    padding: 10px 30px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    position: fixed; 
+    width: 100%; 
+    z-index: 1000; 
+    background: rgba(255,255,255,0.05); 
+    backdrop-filter: blur(10px); 
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    height: 80px;
+}
+
+.logo img {
+    height: 100%;
+    max-height: 125px;
+    width: auto;
+    transition:0.3s;
+}
+</style>
+
+<script>
+// Mode clair/sombre + changement de logo
+function toggleMode(){
+    document.body.classList.toggle("light"); 
+    
+    const icon = document.getElementById("modeToggle");
+    const logo = document.getElementById("navLogo");
+
+    const isLight = document.body.classList.contains("light");
+
+    // Changer l’icône
+    icon.textContent = isLight ? "☀" : "☾";
+
+    // Changer le logo
+    logo.src = isLight ? "logo_light.png" : "logo_dark.png";
+}
+</script>

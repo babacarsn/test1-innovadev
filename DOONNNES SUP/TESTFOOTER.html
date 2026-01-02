@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InnovaDEV - Sites Entreprises</title>
+
+<!-- AOS CSS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+:root{
+    --bg:#0A0F24;
+    --text:#ffffff;
+    --card:#11182F;
+    --primary:#00C6FF;
+    --gradient:linear-gradient(45deg,#00C6FF,#0072FF);
+}
+.light{
+    --bg:#ffffff;
+    --text:#1a1a1a;
+    --card:#f2f2f2;
+    --primary:#005CFF;
+    --gradient:linear-gradient(45deg,#005CFF,#00A2FF);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif; }
+body{ background:var(--bg); color:var(--text); transition:0.5s; scroll-behavior:smooth; }
+
+/* HEADER */
+header{
+    padding:10px 30px;
+    display:flex; justify-content:space-between; align-items:center;
+    position:fixed; width:100%; z-index:1000;
+    background:rgba(255,255,255,0.05); backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+nav ul{ display:flex; gap:25px; }
+nav ul li a{ color:var(--text); font-weight:500; font-size:0.95rem; transition:0.3s; }
+nav ul li a:hover{ color:var(--primary); }
+
+.toggle{
+    cursor:pointer; background:var(--gradient);
+    padding:8px 15px; border-radius:20px; color:white;
+    font-weight:600; border:none; margin-left:20px; font-size:1.1rem;
+}
+
+.hamburger{ display:none; flex-direction:column; cursor:pointer; gap:5px; }
+.hamburger div{ width:25px; height:3px; background:var(--primary); }
+
+/* SEARCH BAR */
+.search-bar{
+    max-width:450px; margin:0 auto 40px auto;
+    display:flex; background:var(--card);
+    border-radius:10px; padding:10px 15px;
+    border:1px solid rgba(255,255,255,0.1);
+}
+.search-bar input{
+    width:100%; background:none; border:none; outline:none;
+    color:var(--text); font-size:1rem;
+}
+.search-bar i{ font-size:1.2rem; color:var(--primary); }
+
+/* CONTAINER */
+.container{ padding:150px 20px 80px 20px; max-width:1200px; margin:auto; }
+.container h1{ text-align:center; margin-bottom:40px; font-size:2.8rem; }
+
+/* GRID PROJECT */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:30px;
+    transition:0.3s;
+}
+
+/* CARD */
+.project-card{
+    background:var(--card);
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.4s ease;
+    border:1px solid rgba(255,255,255,0.05);
+    opacity:0;
+    transform:translateY(30px);
+    animation:fadeUp 0.8s forwards;
+}
+
+@keyframes fadeUp{
+    0%{ opacity:0; transform:translateY(30px); }
+    100%{ opacity:1; transform:translateY(0); }
+}
+
+/* ❤️ Animation quand on filtre */
+.project-card.hide{
+    opacity:0 !important;
+    transform:scale(0.8) !important;
+    pointer-events:none;
+}
+
+.project-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    border-color:var(--primary);
+}
+.project-card img{
+    width:100%; height:180px; object-fit:cover;
+}
+
+.project-card .content{ padding:20px; }
+.project-card h3{ color:var(--primary); margin-bottom:10px; }
+.project-card p{ color:#ccc; font-size:0.95rem; margin-bottom:15px; }
+
+.btn-visit{
+    padding:10px 20px; background:var(--gradient);
+    color:#fff; border-radius:8px; font-weight:600;
+    display:inline-block; transition:0.3s;
+}
+.btn-visit:hover{ transform:scale(1.05); }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    nav ul{
+        display:none; position:absolute; top:70px; right:20px;
+        flex-direction:column; background:var(--bg);
+        padding:20px; border-radius:10px;
+        border:1px solid rgba(255,255,255,0.1);
+    }
+    nav ul.show{ display:flex; }
+    .hamburger{ display:flex; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <svg width="200" height="45" viewBox="0 0 400 100">
+            <circle cx="40" cy="50" r="25" fill="url(#grad1)"/>
+            <line x1="70" y1="50" x2="120" y2="50" stroke="url(#grad1)" stroke-width="10" stroke-linecap="round"/>
+            <text x="130" y="60" font-size="36" font-weight="700" fill="url(#grad1)">InnovaDEV</text>
+            <defs>
+                <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#00C6FF"/>
+                    <stop offset="100%" stop-color="#0072FF"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <nav>
+        <ul id="navLinks">
+            <li><a href="index.html#hero">Accueil</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#team">Équipe</a></li>
+            <li><a href="index.html#portfolio">Portfolio</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+    <button class="toggle" id="modeToggle" onclick="toggleMode()">☾</button>
+</header>
+
+<section class="container">
+    <h1 data-aos="fade-down">Sites Entreprises Réalisés</h1>
+
+    <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Rechercher une entreprise...">
+    </div>
+
+    <div class="projects" id="projectContainer">
+
+        <div class="project-card" data-name="entreprise alpha site web alpha">
+            <img src="site6.jpg">
+            <div class="content">
+                <h3>Entreprise Alpha</h3>
+                <p>Site web complet avec catalogue produits et blog.</p>
+                <a class="btn-visit">Visiter le site</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-name="entreprise beta ecommerce vitrine">
+            <img src="site5jpg.jpg">
+            <div class="content">
+                <h3>Entreprise Beta</h3>
+                <p>Site vitrine interactif avec e-commerce et SEO avancé.</p>
+                <a class="btn-visit">Visiter le site</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-name="entreprise thiam plateforme dashboard client">
+            <img src="site4.jpg">
+            <div class="content">
+                <h3>Entreprise Thiam</h3>
+                <p>Plateforme web avec espace client sécurisé.</p>
+                <a class="btn-visit">Visiter le site</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-name="entreprise sene delta">
+            <img src="site3.jpg">
+            <div class="content">
+                <h3>Entreprise Sene</h3>
+                <p>Site moderne avec système de réservation.</p>
+                <a class="btn-visit">Visiter le site</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-name="entreprise kobar samb">
+            <img src="site2.jpg">
+            <div class="content">
+                <h3>Entreprise Kobar</h3>
+                <p>Site moderne avec système de réservation.</p>
+                <a class="btn-visit">Visiter le site</a>
+            </div>
+        </div>
+
+        <div class="project-card" data-name="entreprise samb thiam">
+            <img src="site1.jpg">
+            <div class="content">
+                <h3>Entreprise SAMB</h3>
+                <p>Site moderne avec système de réservation.</p>
+                <a class="btn-visit">Visiter le site</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer style="background: linear-gradient(135deg, #434651, #11182F); color: #fff; padding: 60px 20px; font-family: 'Poppins', sans-serif;">
+  <div style="max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px;">
+
+    <div style="flex:1; min-width:200px;">
+      <h3 style="color:var(--primary); margin-bottom:15px;">InnovaDEV</h3>
+      <p>Solutions Web & Mobile sur mesure.</p>
+    </div>
+
+    <div style="flex:1; min-width:150px;">
+      <h4 style="color:var(--primary); margin-bottom:15px;">Liens utiles</h4>
+      <ul>
+        <li><a href="#hero" style="color:#ccc;">Accueil</a></li>
+      </ul>
+    </div>
+
+    <div style="flex:1; min-width:200px;">
+      <h4 style="color:var(--primary); margin-bottom:15px;">Contact</h4>
+      <p><i class="fas fa-envelope"></i> contact@innovadev.com</p>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">© 2025 InnovaDEV</div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({ duration:1000, once:true });
+
+// Mode clair/sombre
+function toggleMode(){
+    document.body.classList.toggle("light");
+    document.getElementById("modeToggle").textContent =
+        document.body.classList.contains("light") ? "☀" : "☾";
+}
+
+// Menu mobile
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+// SEARCH DYNAMIQUE
+const searchInput = document.getElementById("searchInput");
+const cards = document.querySelectorAll(".project-card");
+
+searchInput.addEventListener("keyup", () => {
+    let value = searchInput.value.toLowerCase();
+
+    cards.forEach(card => {
+        let name = card.getAttribute("data-name").toLowerCase();
+        card.classList.toggle("hide", !name.includes(value));
+    });
+});
+</script>
+
+</body>
+</html>
